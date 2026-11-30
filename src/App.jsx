@@ -6,10 +6,10 @@ export function App() {
   return (
     <div className="app">
       <Header />
-      <main>
+      <main className="main-content">
         <Hero />
-        <ProcessCards />
       </main>
+      <ProcessCards />
     </div>
   )
 }
