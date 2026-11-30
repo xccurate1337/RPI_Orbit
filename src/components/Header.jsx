@@ -16,6 +16,7 @@ export function Header({ activeSection, onSelectSection, onOpenBooking }) {
             key={item.id}
             type="button"
             className={`header-nav-link ${activeSection === item.id ? 'active' : ''}`}
+            aria-current={activeSection === item.id ? 'page' : undefined}
             onClick={() => onSelectSection(item.id)}
           >
             {item.label}

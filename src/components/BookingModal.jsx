@@ -1,9 +1,34 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 
 export function BookingModal({ isOpen, onClose }) {
   const [name, setName] = useState('')
   const [email, setEmail] = useState('')
   const [submitted, setSubmitted] = useState(false)
+
+  const handleClose = () => {
+    setSubmitted(false)
+    setName('')
+    setEmail('')
+    onClose()
+  }
+
+  useEffect(() => {
+    if (!isOpen) {
+      return
+    }
+
+    const handleKeyDown = (event) => {
+      if (event.key === 'Escape') {
+        setSubmitted(false)
+        setName('')
+        setEmail('')
+        onClose()
+      }
+    }
+
+    window.addEventListener('keydown', handleKeyDown)
+    return () => window.removeEventListener('keydown', handleKeyDown)
+  }, [isOpen, onClose])
 
   if (!isOpen) {
     return null
@@ -15,13 +40,6 @@ export function BookingModal({ isOpen, onClose }) {
       return
     }
     setSubmitted(true)
-  }
-
-  const handleClose = () => {
-    setSubmitted(false)
-    setName('')
-    setEmail('')
-    onClose()
   }
 
   return (
