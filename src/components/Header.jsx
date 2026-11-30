@@ -1,21 +1,28 @@
 import { NAV_ITEMS } from '../constants/navigation'
 
-export function Header() {
+export function Header({ activeSection, onSelectSection, onOpenBooking }) {
   return (
     <header className="header">
-      <span className="header-logo">ORBIT</span>
+      <button
+        type="button"
+        className="header-logo"
+        onClick={() => onSelectSection('home')}
+      >
+        ORBIT
+      </button>
       <nav className="header-nav">
         {NAV_ITEMS.map((item) => (
           <button
             key={item.id}
             type="button"
-            className={`header-nav-link ${item.id === 'home' ? 'active' : ''}`}
+            className={`header-nav-link ${activeSection === item.id ? 'active' : ''}`}
+            onClick={() => onSelectSection(item.id)}
           >
             {item.label}
           </button>
         ))}
       </nav>
-      <button type="button" className="btn-primary header-cta">
+      <button type="button" className="btn-primary header-cta" onClick={onOpenBooking}>
         Записаться
       </button>
     </header>

@@ -1,4 +1,4 @@
-export function Hero() {
+export function Hero({ onLearnMore }) {
   return (
     <section className="hero">
       <div className="hero-content">
@@ -13,7 +13,7 @@ export function Hero() {
           <br />
           визуальный язык и внимание к деталям.
         </p>
-        <button type="button" className="btn-primary hero-cta">
+        <button type="button" className="btn-primary hero-cta" onClick={onLearnMore}>
           Узнать больше
         </button>
       </div>
